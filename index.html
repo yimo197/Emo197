@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VerseLens · 英语文学文本细读与文体分析工作台</title>
+<meta name="description" content="面向英语文学研究的离线细读工作台：格律扫描、修辞格标注、文体计量、意象语义场、情感弧线与 MLA 9 引用。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="app">
+  <!-- ============ 侧栏 ============ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">VL</div>
+      <div>
+        <h1>VerseLens</h1>
+        <p>英语文学文本细读与文体分析工作台</p>
+      </div>
+    </div>
+
+    <div class="side-section">
+      <label class="side-label" for="corpusSel">内置语料 <span class="en">Built-in corpus</span></label>
+      <select id="corpusSel"></select>
+      <p class="corpus-note" id="corpusNote"></p>
+    </div>
+
+    <div class="side-section">
+      <label class="side-label" for="textInput">分析文本 <span class="en">Text</span></label>
+      <textarea id="textInput" spellcheck="false" placeholder="粘贴英文诗歌、戏剧片段或小说段落……"></textarea>
+      <div class="side-actions">
+        <button id="loadBtn" class="btn btn-ghost">载入</button>
+        <button id="uploadBtn" class="btn btn-ghost">上传 .txt</button>
+        <button id="clearBtn" class="btn btn-ghost">清空</button>
+        <input type="file" id="fileInput" accept=".txt,.md,text/plain" hidden>
+      </div>
+    </div>
+
+    <div class="side-section meta-grid">
+      <label class="side-label" style="grid-column:1/-1">书目信息 <span class="en">Bibliographic metadata</span></label>
+      <input id="metaTitle" placeholder="标题 Title">
+      <input id="metaAuthor" placeholder="作者 Author">
+      <input id="metaYear" placeholder="年份 Year">
+      <input id="metaForm" placeholder="体裁 Form">
+    </div>
+
+    <button id="analyzeBtn" class="btn btn-primary">开始细读分析 <span class="arrow">→</span></button>
+
+    <div class="side-section export-block">
+      <span class="side-label">导出 <span class="en">Export</span></span>
+      <div class="side-actions">
+        <button id="reportBtn" class="btn btn-ghost">报告 .md</button>
+        <button id="csvBtn" class="btn btn-ghost">词频 .csv</button>
+        <button id="printBtn" class="btn btn-ghost">打印</button>
+      </div>
+    </div>
+
+    <footer class="side-footer">
+      <span>v1.0.0 · 纯前端离线运行</span>
+      <span>无依赖 · 无网络请求</span>
+    </footer>
+  </aside>
+
+  <!-- ============ 主区 ============ -->
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="crumb" id="crumb">Shakespeare · Sonnet 18</div>
+        <div class="doc-title" id="docTitle">细读工作台</div>
+      </div>
+      <div class="topbar-right">
+        <span class="pill" id="statusPill">就绪</span>
+        <a class="pill pill-link" id="githubLink" href="#" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+      </div>
+    </header>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="overview">总览</button>
+      <button class="tab" data-tab="prosody">格律扫描</button>
+      <button class="tab" data-tab="figures">修辞标注</button>
+      <button class="tab" data-tab="report">细读报告</button>
+      <button class="tab" data-tab="citation">MLA 引用</button>
+      <button class="tab" data-tab="about">方法与关于</button>
+    </nav>
+
+    <div class="content" id="content"></div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- 词典与语料（离线内嵌，file:// 双击可直接运行） -->
+<script src="data/lexicon.js"></script>
+<script src="data/corpus.js"></script>
+<!-- 分析引擎 -->
+<script src="js/util.js"></script>
+<script src="js/syllables.js"></script>
+<script src="js/figures.js"></script>
+<script src="js/stylistics.js"></script>
+<script src="js/citation.js"></script>
+<script src="js/engine.js"></script>
+<!-- 界面 -->
+<script src="assets/app.js"></script>
+</body>
+</html>
